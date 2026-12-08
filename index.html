@@ -1,1 +1,1369 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin học 3 - Ôn tập cuối HKI</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #edf2f7;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe4ee;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #047857;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+      --danger-text: #be123c;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
+    }
+
+    html.dark {
+      --bg: #070d16;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #243247;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.16);
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #10b981;
+      --success-text: #34d399;
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --danger-border: #f43f5e;
+      --danger-text: #fb7185;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #f59e0b;
+      --warn-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.06);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    .header-inner {
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 14px 0;
+        gap: 10px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .brand h1 {
+        font-size: 18px;
+      }
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        width: auto;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .mode-switch {
+        flex: initial;
+        padding: 4px;
+      }
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .mode-btn {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-btn {
+        padding: 8px 12px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 42px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        font-size: 14px;
+        min-height: 40px;
+      }
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .quiz-bar {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+    }
+
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+    }
+
+    .stat-correct {
+      color: var(--success-text);
+    }
+
+    .stat-wrong {
+      color: var(--danger-text);
+    }
+
+    .stat-rate {
+      color: var(--primary);
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-actions {
+        width: auto;
+      }
+    }
+
+    .progress-track {
+      flex: 1 1 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .progress-track {
+        flex: 0 0 110px;
+      }
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .btn-shuffle {
+      flex: 1;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-shuffle {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-shuffle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry {
+      flex: 1;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-wrong-retry {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-wrong-retry:hover {
+      background: var(--warn-border);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px 0 32px;
+    }
+
+    @media (min-width: 640px) {
+      main {
+        padding: 22px 0 36px;
+      }
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .meta-bar {
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .questions-list {
+        gap: 16px;
+      }
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (min-width: 640px) {
+      .q-card {
+        border-radius: 16px;
+        padding: 20px;
+      }
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-index {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .options-list {
+        gap: 10px;
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .opt-btn {
+        flex-wrap: nowrap;
+        padding: 12px 14px;
+        gap: 12px;
+      }
+    }
+
+    .opt-btn.interactive {
+      cursor: pointer;
+    }
+
+    .opt-btn.interactive:hover,
+    .opt-btn.interactive:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.72;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1 1 calc(100% - 42px);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .opt-text {
+        flex: 1;
+      }
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      margin-left: 38px;
+    }
+
+    @media (min-width: 640px) {
+      .opt-tag {
+        font-size: 12px;
+        margin-left: auto;
+        background: transparent;
+        padding: 0;
+      }
+    }
+
+    .opt-btn.correct .opt-tag {
+      color: var(--success-text);
+    }
+
+    .opt-btn.wrong .opt-tag {
+      color: var(--danger-text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .empty-btn {
+      margin-top: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-link {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--primary);
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13px;
+      min-height: 44px;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .top-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h1>Tin học 3 - Ôn tập cuối HKI</h1>
+        </div>
+
+        <div class="controls-row">
+          <div class="mode-switch">
+            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập (Xem đáp án)</button>
+            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi (Ngẫu nhiên)</button>
+          </div>
+
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
+            <span id="themeLabel">Giao diện Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="searchWrap" class="search-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm kiếm từ khóa câu hỏi hoặc đáp án..."
+        />
+        <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
+      </div>
+
+      <div id="quizStatsBar" class="quiz-bar hidden">
+        <div class="quiz-stats">
+          <span>Đã làm: <strong id="statAnswered">0/0</strong></span>
+          <span class="stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
+          <span class="stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+          <span class="stat-rate">Tỷ lệ đúng: <strong id="statRate">0%</strong></span>
+        </div>
+
+        <div class="quiz-actions">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+          <button id="retryWrongBtn" type="button" class="btn-wrong-retry" disabled>Ôn lại các câu làm sai (0)</button>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Làm lại (Xáo trộn mới)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="meta-bar">
+        <p id="resultCountText" style="margin:0;">Đang tải dữ liệu...</p>
+        <span id="wrongModeBanner" class="hidden" style="color:var(--warn-text);font-weight:600;">Đang làm lại các câu trả lời sai</span>
+      </div>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử nhập từ khóa khác để tìm kiếm.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại tìm kiếm</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU 20 CÂU HỎI TIN HỌC 3 - ÔN TẬP CUỐI HKI
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 'TIN3-1',
+        qNum: 'Câu 1',
+        question: 'Trong ví dụ "Tiếng chuông báo thức vang lên, bạn Minh quyết định thức dậy để chuẩn bị đi học", đâu là thông tin giúp Minh đưa ra quyết định?',
+        options: {
+          A: 'Tiếng chuông báo thức vang lên.',
+          B: 'Bạn Minh quyết định thức dậy để chuẩn bị đi học.',
+          C: 'Đồng hồ báo thức.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'TIN3-2',
+        qNum: 'Câu 2',
+        question: 'Khi tìm kiếm thông tin trên Internet, em cần làm gì để tránh gặp thông tin không phù hợp?',
+        options: {
+          A: 'Hỏi ý kiến bạn bè.',
+          B: 'Tự tìm kiếm một mình.',
+          C: 'Hỏi ý kiến người lớn (cha mẹ, thầy cô) trước khi truy cập.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-3',
+        qNum: 'Câu 3',
+        question: 'Trong ví dụ "Tiếng chuông báo thức vang lên, bạn Minh quyết định thức dậy để chuẩn bị đi học", đâu là quyết định của Minh?',
+        options: {
+          A: 'Tiếng chuông báo thức vang lên.',
+          B: 'Bạn Minh quyết định thức dậy để chuẩn bị đi học.',
+          C: 'Chuẩn bị đi học.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'TIN3-4',
+        qNum: 'Câu 4',
+        question: 'Khi thấy một trang web có hình ảnh hoặc nội dung không tốt, làm em sợ hãi hoặc không phù hợp với lứa tuổi, em nên làm gì?',
+        options: {
+          A: 'Cố gắng xem tiếp để biết chuyện gì đang xảy ra.',
+          B: 'Sao chép đường link và gửi cho bạn bè.',
+          C: 'Đóng trang web lại và nói ngay với cha mẹ hoặc thầy cô giáo.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-5',
+        qNum: 'Câu 5',
+        question: 'Thiết bị nào sau đây dùng để xuất (hiển thị) thông tin từ máy tính ra ngoài?',
+        options: {
+          A: 'Màn hình.',
+          B: 'Chuột.',
+          C: 'Bàn phím.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'TIN3-6',
+        qNum: 'Câu 6',
+        question: 'Khi sắp xếp các loại sách trong cặp theo môn học (Toán, Tiếng Việt, Tin học...), em đã sắp xếp theo tiêu chí nào?',
+        options: {
+          A: 'Kích thước.',
+          B: 'Tên tác giả.',
+          C: 'Môn học.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-7',
+        qNum: 'Câu 7',
+        question: 'Em nhìn thấy đèn tín hiệu giao thông chuyển sang màu đỏ. Đây là bước nào trong quá trình xử lí thông tin?',
+        options: {
+          A: 'Thu nhận thông tin.',
+          B: 'Ra quyết định.',
+          C: 'Lưu trữ thông tin.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'TIN3-8',
+        qNum: 'Câu 8',
+        question: 'Thiết bị nào sau đây dùng để nhập thông tin vào máy tính?',
+        options: {
+          A: 'Màn hình.',
+          B: 'Bàn phím.',
+          C: 'Loa.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'TIN3-9',
+        qNum: 'Câu 9',
+        question: 'Phím nào sau đây là phím thuộc hàng phím cơ sở?',
+        options: {
+          A: 'F1, F2, F3, F4.',
+          B: 'A, S, D, F',
+          C: 'U, I, O, P'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'TIN3-10',
+        qNum: 'Câu 10',
+        question: 'Để gõ chữ thường "em hoc tin hoc" nhanh và chính xác nhất, em nên đặt các ngón tay ở khu vực nào trên bàn phím?',
+        options: {
+          A: 'Hàng phím trên.',
+          B: 'Hàng phím số.',
+          C: 'Hàng phím cơ sở.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-11',
+        qNum: 'Câu 11',
+        question: 'Khi sắp xếp các đồ vật theo màu sắc, em đã sắp xếp theo tiêu chí nào?',
+        options: {
+          A: 'Màu sắc.',
+          B: 'Kích thước.',
+          C: 'Số lượng'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'TIN3-12',
+        qNum: 'Câu 12',
+        question: 'Em vừa tìm thấy một bài viết trên mạng về cách làm mô hình máy bay. Đây là bước nào trong quá trình xử lí thông tin?',
+        options: {
+          A: 'Thu nhận thông tin.',
+          B: 'Nhận biết vấn đề.',
+          C: 'Quyết định hành động.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'TIN3-13',
+        qNum: 'Câu 13',
+        question: 'Khi em nhặt được một món đồ chơi và suy nghĩ xem món đồ chơi này của ai, em đang thực hiện bước nào trong quá trình xử lí thông tin?',
+        options: {
+          A: 'Xử lí thông tin (suy nghĩ, phân tích).',
+          B: 'Thu nhận thông tin (nhìn thấy đồ chơi).',
+          C: 'Bỏ qua thông tin.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'TIN3-14',
+        qNum: 'Câu 14',
+        question: 'Khu vực chính của bàn phím gồm các hàng phím nào?',
+        options: {
+          A: 'Hàng phím số, hàng phím chức năng.',
+          B: 'Hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới.',
+          C: 'Hàng phím cơ sở, hàng phím chức năng.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'TIN3-15',
+        qNum: 'Câu 15',
+        question: 'Để gõ chữ hoa (ví dụ: Chữ A), em cần nhấn giữ phím nào rồi gõ phím chữ?',
+        options: {
+          A: 'Alt',
+          B: 'Tab.',
+          C: 'Shift.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-16',
+        qNum: 'Câu 16',
+        question: 'Hành động nào sau đây là sai khi sử dụng máy tính?',
+        options: {
+          A: 'Ngồi thẳng lưng, mắt cách màn hình 50-60 cm.',
+          B: 'Ngồi cúi gằm xuống, lưng cong sát màn hình.',
+          C: 'Đặt màn hình ngang tầm mắt hoặc hơi thấp xuống.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'TIN3-17',
+        qNum: 'Câu 17',
+        question: 'Sau khi xem dự báo thời tiết (thông tin thu nhận), mẹ quyết định cho em mang theo ô đi học (kết quả của việc xử lí thông tin). Đây là bước nào trong quá trình xử lí thông tin?',
+        options: {
+          A: 'Thu nhận thông tin.',
+          B: 'Ra quyết định.',
+          C: 'Xử lý thông tin'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'TIN3-18',
+        qNum: 'Câu 18',
+        question: 'Em nên tìm kiếm những thông tin như thế nào trên Internet?',
+        options: {
+          A: 'Thông tin không có nguồn gốc rõ ràng.',
+          B: 'Thông tin giật gân, thiếu kiểm chứng.',
+          C: 'Thông tin phù hợp với lứa tuổi và có sự giám sát của người lớn.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-19',
+        qNum: 'Câu 19',
+        question: 'Ngồi đúng tư thế khi làm việc với máy tính giúp tránh:',
+        options: {
+          A: 'Cong, vẹo cột sống.',
+          B: 'Đau, mỏi vai, tay, cổ.',
+          C: 'Cả A và B đều đúng.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'TIN3-20',
+        qNum: 'Câu 20',
+        question: 'Thông tin trên Internet có đặc điểm gì?',
+        options: {
+          A: 'Cần chọn lọc vì không phải thông tin nào cũng phù hợp với lứa tuổi.',
+          B: 'Tất cả đều là kiến thức bổ ích.',
+          C: 'Rất ít thông tin.'
+        },
+        answer: 'A'
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & XÁO TRỘN CÂU HỎI + PHƯƠNG ÁN (A/B/C)
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C'];
+
+    const state = {
+      mode: 'review', // 'review' | 'quiz'
+      searchQuery: '',
+      userAnswers: {}, // { [questionId]: originalOptionKey }
+      darkMode: false,
+      quizQuestionOrder: [],
+      quizOptionOrders: {},
+      onlyWrongQuizIds: null // null | Set<string>
+    };
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randomizeQuiz(targetIds = null) {
+      const ids = targetIds || QUESTIONS.map(q => q.id);
+      state.quizQuestionOrder = shuffleArray(ids);
+      const nextOptionOrders = {};
+      QUESTIONS.forEach(q => {
+        nextOptionOrders[q.id] = shuffleArray(LETTERS);
+      });
+      state.quizOptionOrders = nextOptionOrders;
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('themeLabel');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        labelEl.textContent = 'Giao diện Sáng';
+      } else {
+        htmlEl.classList.remove('dark');
+        labelEl.textContent = 'Giao diện Tối';
+      }
+    }
+
+    function getFilteredQuestions() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const matched = QUESTIONS.filter(item => {
+        if (state.mode === 'quiz' && state.onlyWrongQuizIds) {
+          return state.onlyWrongQuizIds.has(item.id);
+        }
+        if (!q || state.mode === 'quiz') return true;
+        const inQuestion = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
+        const inOptions = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
+        return inQuestion || inOptions;
+      });
+
+      if (state.mode === 'quiz') {
+        const rankMap = new Map();
+        state.quizQuestionOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return matched.slice().sort((a, b) => (rankMap.get(a.id) ?? 0) - (rankMap.get(b.id) ?? 0));
+      }
+
+      return matched;
+    }
+
+    function renderQuizStats(filteredList) {
+      const statsBar = document.getElementById('quizStatsBar');
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const wrongBanner = document.getElementById('wrongModeBanner');
+
+      if (state.mode !== 'quiz') {
+        statsBar.classList.add('hidden');
+        wrongBanner.classList.add('hidden');
+        return;
+      }
+
+      statsBar.classList.remove('hidden');
+      wrongBanner.classList.toggle('hidden', !state.onlyWrongQuizIds);
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      filteredList.forEach(item => {
+        const chosen = state.userAnswers[item.id];
+        if (chosen) {
+          answered++;
+          if (chosen === item.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const total = filteredList.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statCorrect').textContent = String(correct);
+      document.getElementById('statWrong').textContent = String(wrong);
+      document.getElementById('statRate').textContent = `${accuracy}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrong})`;
+      retryWrongBtn.disabled = wrong === 0;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultCountText');
+      const searchWrap = document.getElementById('searchWrap');
+
+      searchWrap.classList.toggle('hidden', state.mode === 'quiz');
+
+      const list = getFilteredQuestions();
+      renderQuizStats(list);
+
+      const modeLabel = state.mode === 'review' ? 'Ôn tập (Xem đáp án)' : 'Luyện thi (Ngẫu nhiên)';
+      countText.textContent = `Hiển thị ${list.length} câu hỏi • ${modeLabel}`;
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = 'Tin học 3 • Cuối HKI';
+
+        const indexTag = document.createElement('span');
+        indexTag.className = 'q-index';
+        indexTag.textContent = `#${idx + 1}`;
+
+        header.appendChild(badge);
+        header.appendChild(indexTag);
+
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `${item.qNum}:`;
+
+        title.appendChild(qNumSpan);
+        title.appendChild(document.createTextNode(` ${item.question}`));
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        const optionKeysInDisplayOrder =
+          state.mode === 'quiz'
+            ? (state.quizOptionOrders[item.id] || LETTERS)
+            : LETTERS;
+
+        const chosenOriginalKey = state.userAnswers[item.id] || null;
+        const correctAnswerText = item.options[item.answer];
+
+        optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+          const displayLetter = LETTERS[displayIdx];
+          const optionText = item.options[originalKey];
+          const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
+          const isChosenOption = originalKey === chosenOriginalKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = displayLetter;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.textContent = optionText;
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'opt-tag';
+
+          if (state.mode === 'review') {
+            btn.disabled = true;
+            if (isCorrectOption) {
+              btn.classList.add('correct');
+              tagSpan.textContent = 'Đáp án đúng';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            if (!chosenOriginalKey) {
+              btn.classList.add('interactive');
+              btn.addEventListener('click', () => {
+                state.userAnswers[item.id] = originalKey;
+                renderQuestions();
+              });
+            } else {
+              btn.disabled = true;
+              if (isCorrectOption) {
+                btn.classList.add('correct');
+                tagSpan.textContent = 'Đáp án đúng';
+              } else if (isChosenOption) {
+                btn.classList.add('wrong');
+                tagSpan.textContent = 'Bạn chọn sai';
+              } else {
+                btn.classList.add('dimmed');
+              }
+            }
+          }
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          if (tagSpan.textContent) {
+            btn.appendChild(tagSpan);
+          }
+
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // SỰ KIỆN ĐIỀU KHIỂN
+    // =========================================================================
+    document.getElementById('modeReviewBtn').addEventListener('click', () => {
+      state.mode = 'review';
+      state.onlyWrongQuizIds = null;
+      document.getElementById('modeReviewBtn').classList.add('active');
+      document.getElementById('modeQuizBtn').classList.remove('active');
+      renderQuestions();
+    });
+
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      state.mode = 'quiz';
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      document.getElementById('modeQuizBtn').classList.add('active');
+      document.getElementById('modeReviewBtn').classList.remove('active');
+      randomizeQuiz();
+      renderQuestions();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const currentList = getFilteredQuestions();
+      const wrongIds = currentList
+        .filter(item => state.userAnswers[item.id] && state.userAnswers[item.id] !== item.answer)
+        .map(item => item.id);
+
+      if (wrongIds.length === 0) return;
+
+      state.onlyWrongQuizIds = new Set(wrongIds);
+      state.userAnswers = {};
+      randomizeQuiz(wrongIds);
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      if (state.mode === 'quiz') {
+        state.userAnswers = {};
+        randomizeQuiz();
+      }
+      renderQuestions();
+    });
+
+    // Khởi chạy ứng dụng
+    randomizeQuiz();
+    applyTheme();
+    renderQuestions();
+  </script>
+</body>
+</html>
